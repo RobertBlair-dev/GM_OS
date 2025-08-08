@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gm_os/milestone_triggers.schema.json",
+  "title": "GM_OS Milestone Triggers",
+  "type": "object",
+  "required": ["schema_version", "triggers"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "triggers": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/Trigger" },
+      "minItems": 1
+    }
+  },
+  "$defs": {
+    "Trigger": {
+      "type": "object",
+      "required": ["id", "name", "trigger_type"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+        "name": { "type": "string" },
+        "trigger_type": {
+          "type": "string",
+          "enum": [
+            "major_victory",
+            "personal_growth",
+            "narrative_milestone",
+            "training_timeskip",
+            "reputation_shift",
+            "custom"
+          ]
+        },
+        "description": { "type": "string" },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        },
+        "conditions_any": {
+          "description": "If any of these tags are present on the recent scene/campaign facts, the trigger qualifies.",
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "conditions_all": {
+          "description": "All required tags that must be present.",
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "weight": {
+          "description": "Relative importance for auto level-readiness checks (1–5).",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "default": 3
+        },
+        "suggested_perk_tags": {
+          "description": "Use to filter perk_catalog suggestions (e.g., ['combat','social']).",
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "suggest_new_skill": {
+          "description": "If true, suggest learning an atomic skill related to recent events.",
+          "type": "boolean",
+          "default": true
+        },
+        "level_up_template_id": {
+          "description": "Optional ID of a level-up scene template to prefer.",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

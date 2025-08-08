@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gm_os/pc.schema.json",
+  "title": "GM_OS Player Character",
+  "type": "object",
+  "required": ["schema_version", "name", "trained_skills", "milestones", "perks", "flags"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.1" },
+    "name": { "type": "string" },
+    "trained_skills": {
+      "description": "Atomic skill IDs (from /mechanics/skills.json).",
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+      "uniqueItems": true
+    },
+    "perks": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/AcquiredPerk" },
+      "default": []
+    },
+    "milestones": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/Milestone" },
+      "default": []
+    },
+    "flags": {
+      "type": "object",
+      "required": ["ready_to_level"],
+      "properties": {
+        "ready_to_level": { "type": "boolean", "default": false }
+      },
+      "additionalProperties": false
+    },
+    "notes": { "type": "string" }
+  },
+  "$defs": {
+    "AcquiredPerk": {
+      "type": "object",
+      "required": ["perk_id"],
+      "properties": {
+        "perk_id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+        "stacks": { "type": "integer", "minimum": 1, "default": 1 },
+        "source_milestone_id": { "type": "string" },
+        "added_at": { "type": "string", "format": "date-time" }
+      },
+      "additionalProperties": false
+    },
+    "Milestone": {
+      "type": "object",
+      "required": ["id", "name", "tags", "logged_at"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9_\\-]+$" },
+        "name": { "type": "string" },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        },
+        "notes": { "type": "string" },
+        "logged_at": { "type": "string", "format": "date-time" },
+        "trigger_ref": {
+          "description": "Optional ID linking to milestone_triggers.json",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

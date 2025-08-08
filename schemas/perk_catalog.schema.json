@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gm_os/perk_catalog.schema.json",
+  "title": "GM_OS Perk Catalog",
+  "type": "object",
+  "required": ["schema_version", "perks"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "perks": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/Perk" },
+      "minItems": 1
+    }
+  },
+  "$defs": {
+    "Perk": {
+      "type": "object",
+      "required": ["id", "name"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+        "name": { "type": "string" },
+        "tags": {
+          "description": "Used for suggestion filtering; align with skill categories or playstyle (e.g., 'combat','social','knowledge').",
+          "type": "array",
+          "items": { "type": "string" },
+          "uniqueItems": true
+        },
+        "requires_tags_any": {
+          "description": "Scene or campaign tags that make this perk eligible.",
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "requires_skill_type_any": {
+          "description": "Optional gating by umbrella skill types (e.g., 'Combat','Technical').",
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "mutually_exclusive_with": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "stacks": { "type": "boolean", "default": false },
+        "max_stacks": { "type": "integer", "minimum": 1, "default": 1 },
+        "narrative_hint": {
+          "description": "One-liner the DM can echo in fiction when the perk matters.",
+          "type": "string"
+        },
+        "effect_text": {
+          "description": "Plain-language effect (no hard math required).",
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

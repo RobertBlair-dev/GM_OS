@@ -1,0 +1,39 @@
+﻿{
+  "schema_version": "1.0",
+  "triggers": [
+    {
+      "id": "defeat_boss",
+      "name": "Defeated a Major Foe",
+      "trigger_type": "major_victory",
+      "description": "Overcame a powerful enemy or set-piece challenge.",
+      "tags": ["victory", "climax"],
+      "conditions_any": ["boss", "setpiece"],
+      "weight": 5,
+      "suggested_perk_tags": ["combat", "resolve"],
+      "suggest_new_skill": true,
+      "level_up_template_id": "level_up_battlefield_dawn"
+    },
+    {
+      "id": "join_faction",
+      "name": "Joined a Faction",
+      "trigger_type": "narrative_milestone",
+      "description": "Secured membership or oath with a major group.",
+      "tags": ["social", "faction"],
+      "conditions_all": ["faction_joined"],
+      "weight": 3,
+      "suggested_perk_tags": ["social", "contacts"],
+      "suggest_new_skill": false
+    },
+    {
+      "id": "training_with_master",
+      "name": "Training Time Skip",
+      "trigger_type": "training_timeskip",
+      "description": "Weeks or months spent under dedicated tutelage.",
+      "tags": ["downtime", "training"],
+      "conditions_any": ["timeskip", "mentor"],
+      "weight": 4,
+      "suggested_perk_tags": ["knowledge", "technical"],
+      "suggest_new_skill": true
+    }
+  ]
+}

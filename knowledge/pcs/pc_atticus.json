@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.1",
+  "name": "Atticus",
+  "trained_skills": ["lockpicking", "melee_weapons"],
+  "perks": [
+    {
+      "perk_id": "arcane_insight",
+      "stacks": 1,
+      "source_milestone_id": "trial_of_runes",
+      "added_at": "2025-08-07T15:00:00Z"
+    }
+    ],
+  "milestones": [
+    {
+      "id": "wraith_king_defeated",
+      "name": "Defeated the Wraith King",
+      "tags": ["victory", "boss", "setpiece"],
+      "notes": "Turned the tide by shattering the soul-anchor.",
+      "logged_at": "2025-08-01T20:15:00Z",
+      "trigger_ref": "defeat_boss"
+    },
+    {
+      "id": "trial_of_runes",
+      "name": "Completed Trial of Runes",
+      "tags": ["knowledge", "arcane", "temple"],
+      "logged_at": "2025-08-05T18:30:00Z",
+      "trigger_ref": "training_with_master"
+    }
+  ],
+  "flags": { "ready_to_level": true },
+  "notes": "Prefers cunning approaches; friendly with the Riven Clan."
+}

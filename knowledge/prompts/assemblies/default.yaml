@@ -1,0 +1,29 @@
+﻿id: default
+description: Main assembly with auto-route to Skill Gain when ready_to_level is true.
+
+# If the PC is ready to gain, redirect to the SGS assembly.
+redirect_if:
+  - when:
+      equals: ["{{pc.flags.ready_to_level}}", true]
+    to: "skill_gain"          # file: skill_gain.yaml
+    pass:
+      previous_mode: "{{ui.mode|default('roleplay')}}"
+
+sections:
+  - id: system_rules
+    source: rules/system_prompt.md
+    cap_tokens: 200
+
+  - id: style
+    source: rules/dm_style.md
+    cap_tokens: 120
+
+  - id: recap
+    dynamic: |
+      Summarize the last few turns from session.json and any relevant campaign facts.
+    cap_tokens: 180
+
+  - id: scene
+    dynamic: |
+      Proceed with normal narration for the current mode: {{ui.mode}}.
+    cap_tokens: 300

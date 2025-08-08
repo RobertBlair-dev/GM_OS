@@ -1,0 +1,36 @@
+﻿{
+  "schema_version": "1.0",
+  "perks": [
+    {
+      "id": "combat_edge",
+      "name": "Combat Edge",
+      "tags": ["combat"],
+      "narrative_hint": "You read the rhythm of the fight.",
+      "effect_text": "When a clash escalates, you may frame the first exchange in your favor (advantage on the opening action)."
+    },
+    {
+      "id": "iron_will",
+      "name": "Iron Will",
+      "tags": ["resolve"],
+      "narrative_hint": "Fear finds no purchase in you.",
+      "effect_text": "When resisting fear or despair, you steady yourself and allies nearby (advantage or negate a setback, GM’s call).",
+      "mutually_exclusive_with": ["glass_cannon"]
+    },
+    {
+      "id": "contact_network",
+      "name": "Contact Network",
+      "tags": ["social", "contacts"],
+      "requires_tags_any": ["faction", "city", "guild"],
+      "narrative_hint": "There’s always someone who owes you a favor.",
+      "effect_text": "Once per scene in a populated area, declare a helpful contact and ask one useful question or secure a small boon."
+    },
+    {
+      "id": "arcane_insight",
+      "name": "Arcane Insight",
+      "tags": ["knowledge"],
+      "requires_skill_type_any": ["Knowledge"],
+      "narrative_hint": "Runes whisper their meaning to you.",
+      "effect_text": "You intuit patterns in magical scripts and sigils; gain advantage when deciphering or safely interacting with them."
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "dm-gpt-electron",
+  "version": "1.0.0",
+  "description": "Narrative Adventure AI DM",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "dependencies": {
+    "dotenv": "^16.0.3",
+    "openai": "^4.0.0"
+  },
+  "devDependencies": {
+    "electron": "^29.0.0"
+  }
+}
